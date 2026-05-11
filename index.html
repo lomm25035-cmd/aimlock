@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Key System</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #001, #000);
+  font-family: Arial;
+  color: #00eaff;
+}
+
+.box {
+  width: 320px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.8);
+  box-shadow: 0 0 30px #00eaff;
+}
+
+h2 {
+  text-align: center;
+  color: #00eaff;
+}
+
+label {
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: #001;
+  color: #00eaff;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-blue {
+  background: linear-gradient(45deg, #00eaff, #0077ff);
+  color: white;
+}
+
+.btn-red {
+  background: red;
+  color: white;
+}
+
+.btn-dark {
+  background: #111;
+  color: white;
+}
+
+.status {
+  text-align: center;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>⚡ Aim Panel</h2>
+
+  <label>MÃ KÍCH HOẠT</label>
+  <input type="text" id="keyInput" placeholder="VIP-XXX-XXX">
+
+  <div class="row">
+    <button class="btn-dark" onclick="pasteKey()">DÁN</button>
+    <button class="btn-red" onclick="clearKey()">XÓA</button>
+  </div>
+
+  <label>MÃ THIẾT BỊ</label>
+  <input type="text" id="device" value="DEV-123ABC" readonly>
+
+  <div class="row">
+    <button class="btn-blue" onclick="checkKey()">Check Key</button>
+    <button class="btn-blue" onclick="openApp()">Mở</button>
+  </div>
+
+  <div class="row">
+    <button class="btn-dark" onclick="resetAll()">RESET</button>
+    <button class="btn-blue" onclick="getKey()">Get Key Free</button>
+  </div>
+
+  <div class="status" id="status">Đang chờ...</div>
+</div>
+
+<script>
+// KEY mẫu (bạn có thể đổi)
+const validKey = "VIP-123-456";
+
+function pasteKey() {
+  navigator.clipboard.readText().then(text => {
+    document.getElementById("keyInput").value = text;
+  });
+}
+
+function clearKey() {
+  document.getElementById("keyInput").value = "";
+}
+
+function checkKey() {
+  let key = document.getElementById("keyInput").value;
+
+  if (key === validKey) {
+    document.getElementById("status").innerText = "✅ Key hợp lệ!";
+  } else {
+    document.getElementById("status").innerText = "❌ Key sai!";
+  }
+}
+
+function openApp() {
+  let key = document.getElementById("keyInput").value;
+
+  if (key === validKey) {
+    alert("Mở thành công 😎");
+  } else {
+    alert("Key chưa đúng!");
+  }
+}
+
+function resetAll() {
+  document.getElementById("keyInput").value = "";
+  document.getElementById("status").innerText = "Đã reset!";
+}
+
+function getKey() {
+  alert("Key demo: " + validKey);
+}
+</script>
+
+</body>
+</html>
